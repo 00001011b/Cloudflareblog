@@ -1,0 +1,19 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>All Posts - Lexeme 的日志空间</title>
+        <link>https://kerneltech.tech/posts/</link>
+        <description>All Posts | Lexeme 的日志空间</description>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Fri, 15 Aug 2025 17:49:35 &#43;0800</lastBuildDate><atom:link href="https://kerneltech.tech/posts/" rel="self" type="application/rss+xml" /><item>
+    <title>如何查看git的tag历史记录</title>
+    <link>https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/</link>
+    <pubDate>Fri, 15 Aug 2025 17:49:35 &#43;0800</pubDate>
+    <author>lovekernel</author>
+    <guid>https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="/1.jpg" referrerpolicy="no-referrer">
+            </div><p>我们可以使用 <code>git for-each-ref</code> 或 <code>git log</code> 命令来查看所有 Git 标签（tag）的版本和其关联的提交时间。一般来说方法有几种，列出来与君共享。</p>
+<h3 id="方法一使用-git-for-each-ref-推荐">方法一：使用 <code>git for-each-ref</code> (推荐)</h3>
+<p>这是最灵活和功能最强大的方法，可以让你自定义输出格式。</p>]]></description>
+</item>
+</channel>
+</rss>

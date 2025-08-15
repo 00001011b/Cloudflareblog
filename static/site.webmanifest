@@ -1,0 +1,22 @@
+{
+  "name": "落魄山",
+  "short_name": "落魄山",
+  "description": "这里是 lexeme 的精神乐园，一名新晋铲屎官，喝茶 4 年（since 2021），品香 4 年（since 2021），这里会聊技术，会聊喝茶，聊紫砂壶，聊养猫，也会聊自我的心境变化。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#663399",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

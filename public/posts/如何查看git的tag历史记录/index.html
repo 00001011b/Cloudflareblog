@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>如何查看git的tag历史记录 - Lexeme 的日志空间</title><meta name="Description" content="这里是 lovekernel 的精神乐园，一名新晋铲屎官，喝茶 4 年（since 2021），品香 4 年（since 2021），这里会聊技术，会聊喝茶，聊紫砂壶，聊养猫，也会聊自我的心境变化。"><meta property="og:url" content="https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/">
+  <meta property="og:site_name" content="Lexeme 的日志空间">
+  <meta property="og:title" content="如何查看git的tag历史记录">
+  <meta property="og:description" content="我们可以使用 git for-each-ref 或 git log 命令来查看所有 Git 标签（tag）的版本和其关联的提交时间。一般来说方法有几种，列出来与君共享。
+方法一：使用 git for-each-ref (推荐) 这是最灵活和功能最强大的方法，可以让你自定义输出格式。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2025-08-15T17:49:35+08:00">
+    <meta property="article:modified_time" content="2025-08-15T17:49:35+08:00">
+    <meta property="og:image" content="https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/cover.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/cover.jpg">
+  <meta name="twitter:title" content="如何查看git的tag历史记录">
+  <meta name="twitter:description" content="我们可以使用 git for-each-ref 或 git log 命令来查看所有 Git 标签（tag）的版本和其关联的提交时间。一般来说方法有几种，列出来与君共享。
+方法一：使用 git for-each-ref (推荐) 这是最灵活和功能最强大的方法，可以让你自定义输出格式。">
+<meta name="application-name" content="落魄山">
+<meta name="apple-mobile-web-app-title" content="落魄山">
+<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "如何查看git的tag历史记录",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https:\/\/kerneltech.tech\/posts\/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95\/"
+        },"genre": "posts","wordcount":  1134 ,
+        "url": "https:\/\/kerneltech.tech\/posts\/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95\/","datePublished": "2025-08-15T17:49:35+08:00","dateModified": "2025-08-15T17:49:35+08:00","publisher": {
+            "@type": "Organization",
+            "name": ""},"author": {
+                "@type": "Person",
+                "name": "lovekernel"
+            },"description": ""
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script>(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="Lexeme 的日志空间"><img
+        class="lazyload logo"
+        src="/svg/loading.min.svg"
+        data-src="/images/luopo.svg"
+        data-srcset="/images/luopo.svg, /images/luopo.svg 1.5x, /images/luopo.svg 2x"
+        data-sizes="auto"
+        alt="/images/luopo.svg"
+        title="/images/luopo.svg" />落魄山</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/posts/"> 文章 </a><a class="menu-item" href="/tags/"> 标签 </a><a class="menu-item" href="/categories/"> 分类 </a><a class="menu-item" href="/about"> 关于 </a><span class="menu-item delimiter"></span><a href="javascript:void(0);" class="menu-item theme-switch" title="Switch Theme">
+                    <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="Lexeme 的日志空间"><img
+        class="lazyload logo"
+        src="/svg/loading.min.svg"
+        data-src="/images/luopo.svg"
+        data-srcset="/images/luopo.svg, /images/luopo.svg 1.5x, /images/luopo.svg 2x"
+        data-sizes="auto"
+        alt="/images/luopo.svg"
+        title="/images/luopo.svg" />落魄山</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><a class="menu-item" href="/posts/" title="">文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/about" title="">关于</a><a href="javascript:void(0);" class="menu-item theme-switch" title="Switch Theme">
+                <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+            </a></div>
+    </div>
+</header><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">Contents</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">如何查看git的tag历史记录</h1><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>lovekernel</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-08-15">2025-08-15</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;1134 words&nbsp;
+                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;3 minutes&nbsp;</div>
+        </div><div class="featured-image"><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/1.jpg"
+        data-srcset="/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/1.jpg, /posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/1.jpg 1.5x, /posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/1.jpg 2x"
+        data-sizes="auto"
+        alt="/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/1.jpg"
+        title="/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/1.jpg" width="3000" height="1808" /></div><div class="details toc" id="toc-static"  data-kept="">
+                <div class="details-summary toc-title">
+                    <span>Contents</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#方法一使用-git-for-each-ref-推荐">方法一：使用 <code>git for-each-ref</code> (推荐)</a></li>
+        <li><a href="#方法二使用-git-log">方法二：使用 <code>git log</code></a></li>
+        <li><a href="#方法三简单的-git-tag-命令组合">方法三：简单的 <code>git tag</code> 命令组合</a></li>
+        <li><a href="#总结">总结</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>我们可以使用 <code>git for-each-ref</code> 或 <code>git log</code> 命令来查看所有 Git 标签（tag）的版本和其关联的提交时间。一般来说方法有几种，列出来与君共享。</p>
+<h3 id="方法一使用-git-for-each-ref-推荐">方法一：使用 <code>git for-each-ref</code> (推荐)</h3>
+<p>这是最灵活和功能最强大的方法，可以让你自定义输出格式。</p>
+<h4 id="1-按标签创建时间倒序排列">1. 按标签创建时间倒序排列</h4>
+<p>这个命令会列出所有标签，并显示标签名、标签创建的 ISO 格式日期和关联的提交信息。</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right fa-fw" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h fa-fw" aria-hidden="true"></i></span>
+        <span class="copy" title="Copy to clipboard"><i class="far fa-copy fa-fw" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git <span class="k">for</span>-each-ref --sort<span class="o">=</span>-creatordate --format<span class="o">=</span><span class="s1">&#39;%(refname:short) | %(creatordate:iso) | %(subject)&#39;</span> refs/tags</span></span></code></pre></div></div>
+<p><strong>命令解析:</strong></p>
+<ul>
+<li><code>--sort=-creatordate</code>: <code>creatordate</code> 指的是标签对象的创建时间。前面的 <code>-</code> 号表示按时间倒序排列（最新的在前）。</li>
+<li><code>--format='...'</code>: 自定义输出格式。
+<ul>
+<li><code>%(refname:short)</code>: 显示简短的引用名称（即标签名，如 <code>v1.2.0</code>）。</li>
+<li><code>%(creatordate:iso)</code>: 以 ISO 8601 格式显示标签创建日期 (例如 <code>2023-10-27 15:30:00 +0800</code>)。</li>
+<li><code>%(subject)</code>: 显示该标签指向的提交的第一行信息。</li>
+<li><code>' | '</code>: 用竖线分隔，使输出更清晰。</li>
+</ul>
+</li>
+<li><code>refs/tags</code>: 指定只遍历所有标签。</li>
+</ul>
+<p><strong>输出示例:</strong></p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right fa-fw" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h fa-fw" aria-hidden="true"></i></span>
+        <span class="copy" title="Copy to clipboard"><i class="far fa-copy fa-fw" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">v2.1.0 <span class="p">|</span> 2024-05-20 11:45:12 +0800 <span class="p">|</span> feature: Add user profile page
+</span></span><span class="line"><span class="cl">v2.0.0 <span class="p">|</span> 2024-03-15 09:21:30 +0800 <span class="p">|</span> release: Major version 2.0
+</span></span><span class="line"><span class="cl">v1.5.1 <span class="p">|</span> 2024-02-10 18:00:55 +0800 <span class="p">|</span> fix: Correct a critical bug in payment module</span></span></code></pre></div></div>
+<h4 id="2-按提交时间倒序排列">2. 按提交时间倒序排列</h4>
+<p>如果你更关心标签指向的<strong>提交</strong>是什么时候创建的，而不是<strong>标签本身</strong>的创建时间，可以使用 <code>committerdate</code>。</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right fa-fw" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h fa-fw" aria-hidden="true"></i></span>
+        <span class="copy" title="Copy to clipboard"><i class="far fa-copy fa-fw" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git <span class="k">for</span>-each-ref --sort<span class="o">=</span>-committerdate --format<span class="o">=</span><span class="s1">&#39;%(refname:short) | %(committerdate:iso) | %(subject)&#39;</span> refs/tags</span></span></code></pre></div></div>
+<p><strong>说明:</strong></p>
+<ul>
+<li>对于<strong>附注标签 (Annotated Tag)</strong>，<code>creatordate</code> 和 <code>committerdate</code> 可能不同，因为你可以在未来的某个时间点为一个过去的提交打上标签。</li>
+<li>对于<strong>轻量标签 (Lightweight Tag)</strong>，它没有自己的创建时间，所以 <code>creatordate</code> 会直接显示其指向的提交的 <code>committerdate</code>。</li>
+</ul>
+<hr>
+<h3 id="方法二使用-git-log">方法二：使用 <code>git log</code></h3>
+<p>这是一种更简洁直观的方法，利用 <code>git log</code> 的格式化功能。</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right fa-fw" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h fa-fw" aria-hidden="true"></i></span>
+        <span class="copy" title="Copy to clipboard"><i class="far fa-copy fa-fw" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git log --tags --simplify-by-decoration --pretty<span class="o">=</span><span class="s2">&#34;format:%d %ai %s&#34;</span></span></span></code></pre></div></div>
+<p><strong>命令解析:</strong></p>
+<ul>
+<li><code>--tags</code>: 让日志显示所有标签指向的提交。</li>
+<li><code>--simplify-by-decoration</code>: 一个非常有用的选项，它会确保每个标签只显示一次，而不是显示从一个标签到另一个标签之间的所有提交。</li>
+<li><code>--pretty=&quot;format:...&quot;</code>: 自定义输出格式。
+<ul>
+<li><code>%d</code>: 显示该提交的 &ldquo;decoration&rdquo;，也就是它的引用名（比如 <code>tag: v1.2.0</code>）。</li>
+<li><code>%ai</code>: 显示作者的提交日期 (ISO 格式)。</li>
+<li><code>%s</code>: 显示提交信息的第一行。</li>
+</ul>
+</li>
+</ul>
+<p><strong>输出示例:</strong></p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right fa-fw" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h fa-fw" aria-hidden="true"></i></span>
+        <span class="copy" title="Copy to clipboard"><i class="far fa-copy fa-fw" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"> <span class="o">(</span>tag: v2.1.0<span class="o">)</span> 2024-05-20 11:43:00 +0800 feature: Add user profile page
+</span></span><span class="line"><span class="cl"> <span class="o">(</span>tag: v2.0.0<span class="o">)</span> 2024-03-15 09:20:15 +0800 release: Major version 2.0
+</span></span><span class="line"><span class="cl"> <span class="o">(</span>tag: v1.5.1<span class="o">)</span> 2024-02-10 17:59:40 +0800 fix: Correct a critical bug in payment module</span></span></code></pre></div></div>
+<hr>
+<h3 id="方法三简单的-git-tag-命令组合">方法三：简单的 <code>git tag</code> 命令组合</h3>
+<p>如果你只需要一个快速概览，<code>git tag</code> 本身也提供了一些有用的参数。</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right fa-fw" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h fa-fw" aria-hidden="true"></i></span>
+        <span class="copy" title="Copy to clipboard"><i class="far fa-copy fa-fw" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git tag -l -n --sort<span class="o">=</span>-creatordate</span></span></code></pre></div></div>
+<p>或者按版本号排序：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right fa-fw" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h fa-fw" aria-hidden="true"></i></span>
+        <span class="copy" title="Copy to clipboard"><i class="far fa-copy fa-fw" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git tag -l -n --sort<span class="o">=</span>-v:refname</span></span></code></pre></div></div>
+<p><strong>命令解析:</strong></p>
+<ul>
+<li><code>-l</code>: (List) 列出所有标签，这是默认行为，但与其他参数组合时需要显式写出。</li>
+<li><code>-n</code>: 同时显示每个标签的附注信息（对于附注标签）或提交信息（对于轻量标签）的第一行。</li>
+<li><code>--sort=-creatordate</code>: 按标签创建时间倒序排序。</li>
+<li><code>--sort=-v:refname</code>: 按版本号（version）倒序排序，非常适合 <code>v1.0</code>, <code>v1.2</code>, <code>v2.0</code> 这种命名格式。</li>
+</ul>
+<p><strong>此方法的缺点是</strong>：它默认不直接显示日期，但对于快速查找和阅览非常方便。</p>
+<hr>
+<h3 id="总结">总结</h3>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">方法</th>
+          <th style="text-align: left">优点</th>
+          <th style="text-align: left">缺点</th>
+          <th style="text-align: left">适用场景</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><strong><code>git for-each-ref</code></strong></td>
+          <td style="text-align: left"><strong>功能最强，完全可定制</strong>，信息精确。</td>
+          <td style="text-align: left">命令稍长，需要记忆格式化参数。</td>
+          <td style="text-align: left">需要精确控制输出格式，或用于自动化脚本中。</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong><code>git log</code></strong></td>
+          <td style="text-align: left">命令相对简洁，输出直观易懂。</td>
+          <td style="text-align: left">定制性不如 <code>for-each-ref</code>。</td>
+          <td style="text-align: left">日常开发中快速查看标签和其上下文。</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong><code>git tag</code></strong></td>
+          <td style="text-align: left">命令最简单，易于记忆。</td>
+          <td style="text-align: left">默认不显示时间信息。</td>
+          <td style="text-align: left">只需要快速列出标签名和简介。</td>
+      </tr>
+  </tbody>
+</table>
+</div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>Updated on 2025-08-15</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span><a href="javascript:void(0);" title="Share on X" data-sharer="x" data-url="https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/" data-title="如何查看git的tag历史记录"><i class="fab fa-x-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="Share on Threads" data-sharer="threads" data-url="https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/" data-title="如何查看git的tag历史记录"><i class="fab fa-threads fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="Share on Facebook" data-sharer="facebook" data-url="https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="Share on Hacker News" data-sharer="hackernews" data-url="https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/" data-title="如何查看git的tag历史记录"><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="Share on Line" data-sharer="line" data-url="https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/" data-title="如何查看git的tag历史记录"><i data-svg-src="https://cdn.jsdelivr.net/npm/simple-icons@14.9.0/icons/line.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="Share on 微博" data-sharer="weibo" data-url="https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/" data-title="如何查看git的tag历史记录" data-image="1.jpg"><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="Share on Diaspora" data-sharer="diaspora" data-url="https://kerneltech.tech/posts/%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bgit%E7%9A%84tag%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BD%95/" data-title="如何查看git的tag历史记录" data-description=""><i class="fab fa-diaspora fa-fw" aria-hidden="true"></i></a><a href="https://t.me/share/url?url=https%3a%2f%2fkerneltech.tech%2fposts%2f%25E5%25A6%2582%25E4%25BD%2595%25E6%259F%25A5%25E7%259C%258Bgit%25E7%259A%2584tag%25E5%258E%2586%25E5%258F%25B2%25E8%25AE%25B0%25E5%25BD%2595%2f&amp;text=%e5%a6%82%e4%bd%95%e6%9f%a5%e7%9c%8bgit%e7%9a%84tag%e5%8e%86%e5%8f%b2%e8%ae%b0%e5%bd%95" target="_blank" title="Share on Telegram"><i class="fab fa-telegram fa-fw" aria-hidden="true"></i></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">Back</a></span>&nbsp;|&nbsp;<span><a href="/">Home</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"></div>
+</div>
+</article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.145.0">Hugo</a> | Theme - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.3.1-DEV"><i class="far fa-kiss-wink-heart fa-fw" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank">lovekernel</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="Back to Top">
+                <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="View Comments">
+                <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
+            </a>
+        </div><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.2/sharer.min.js"></script><script>window.config={"comment":{}};</script><script src="/js/theme.min.js"></script></body>
+</html>
